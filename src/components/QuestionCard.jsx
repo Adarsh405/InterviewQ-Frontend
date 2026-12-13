@@ -18,7 +18,7 @@ function QuestionCard({
   isBookmarked,
   onBookmark,
 }) {
-  const [showAnswer, setShowAnswer] = useState(false);
+  const [showAnswer, setShowAnswer] = useState(true);
 
   const difficulty = question.difficulty?.toLowerCase() || "medium";
 
@@ -26,9 +26,7 @@ function QuestionCard({
     <div className="question-card" id={`question-${question.id}`}>
       <div className="question-card-header">
         <div className="question-meta">
-          <span className={`difficulty-badge ${difficulty}`}>
-            {question.difficulty || "Medium"}
-          </span>
+          
 
           <span className="topic-badge">
             {question.topic || "General"}
@@ -53,7 +51,7 @@ function QuestionCard({
 
         {showAnswer && (
           <div className="answer-content">
-            <h4>Answer</h4>
+    
             <p>
               {question.answer || "No answer has been added yet."}
             </p>

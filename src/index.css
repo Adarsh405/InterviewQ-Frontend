@@ -588,6 +588,143 @@ button:disabled {
   color: #dc2626;
 }
 
+/* Question Card */
+.question-card {
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+/* Question Header */
+.question-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.question-meta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Question Text */
+.question-content h3 {
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.7;
+  color: #172033;
+  letter-spacing: 0.1px;
+  margin: 0;
+}
+
+/* Answer Section */
+.answer-content {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Answer Heading */
+.answer-content h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2563eb;
+  margin: 0 0 12px;
+  letter-spacing: 0.3px;
+}
+
+/* Answer Text */
+.answer-content p {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.85;
+  color: #475569;
+  margin: 0;
+  white-space: pre-wrap;
+  letter-spacing: 0.15px;
+}
+
+/* Footer */
+.question-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Show Answer Button */
+.show-answer-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: none;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.show-answer-button:hover {
+  color: #1d4ed8;
+}
+
+/* Action Buttons */
+.question-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 7px;
+}
+
+.bookmark-button {
+  color: #64748b;
+}
+
+.edit-button {
+  color: #2563eb;
+}
+
+.delete-button {
+  color: #dc2626;
+}
+
+/* Badges */
+.difficulty-badge,
+.topic-badge {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .question-card {
+    padding: 16px;
+  }
+
+  .question-content h3 {
+    font-size: 17px;
+  }
+
+  .answer-content p {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+}
 /* =========================
    EMPTY AND LOADING STATES
 ========================= */
