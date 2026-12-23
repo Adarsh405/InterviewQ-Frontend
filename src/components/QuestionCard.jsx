@@ -28,12 +28,7 @@ function QuestionCard({
 
       {/* TOP SECTION */}
       <div className="question-card-header">
-
         <div className="question-heading">
-          <span className="question-number">
-            Q
-          </span>
-
           <h3>{question.question}</h3>
         </div>
 
