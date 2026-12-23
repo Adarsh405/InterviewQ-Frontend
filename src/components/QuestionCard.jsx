@@ -1,57 +1,18 @@
-import React from "react";
-import { useState } from "react";
-import {
-  Eye,
-  EyeOff,
-  Bookmark,
-  BookmarkCheck,
-  Pencil,
-  Trash2,
-  ChevronDown,
-  ChevronUp,
-} from "lucide-react";
-
-function QuestionCard({
-  question,
-  onEdit,
-  onDelete,
-  isBookmarked,
-  onBookmark,
-}) {
-  const [showAnswer, setShowAnswer] = useState(true);
-
-  const difficulty = question.difficulty?.toLowerCase() || "medium";
+import React, { useState } from "react";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import './QuestionCard.css'
+function QuestionCard({ question }) {
+  const [expanded, setExpanded] = useState(true);
 
   return (
-    <div className="question-card" id={`question-${question.id}`}>
-      <div className="question-card-header">
-        <div className="question-meta">
-          
-
-          <span className="topic-badge">
-            {question.topic || "General"}
-          </span>
-        </div>
-
-        <button
-          className="icon-button bookmark-button"
-          onClick={() => onBookmark(question.id)}
-          title={isBookmarked ? "Remove bookmark" : "Bookmark question"}
-        >
-          {isBookmarked ? (
-            <BookmarkCheck size={19} />
-          ) : (
-            <Bookmark size={19} />
-          )}
-        </button>
-      </div>
+    <div className="question-card">
 
       <div className="question-content">
         <h3>{question.question}</h3>
 
-        {showAnswer && (
+        {expanded && (
           <div className="answer-content">
-    
+            <div className="answer-label">Answer</div>
             <p>
               {question.answer || "No answer has been added yet."}
             </p>
@@ -59,44 +20,21 @@ function QuestionCard({
         )}
       </div>
 
-      <div className="question-card-footer">
-        <button
-          className="show-answer-button"
-          onClick={() => setShowAnswer(!showAnswer)}
-        >
-          {showAnswer ? (
-            <>
-              <EyeOff size={17} />
-              Hide Answer
-              <ChevronUp size={16} />
-            </>
-          ) : (
-            <>
-              <Eye size={17} />
-              Show Answer
-              <ChevronDown size={16} />
-            </>
-          )}
-        </button>
+      <button
+        className={`expand-button ${expanded ? "active" : ""}`}
+        onClick={() => setExpanded(!expanded)}
+      >
+        {expanded ? (
+          <>
+            Hide Answer <ChevronUp size={15} />
+          </>
+        ) : (
+          <>
+            View Answer <ChevronDown size={15} />
+          </>
+        )}
+      </button>
 
-        <div className="question-actions">
-          <button
-            className="icon-button edit-button"
-            onClick={() => onEdit(question)}
-            title="Edit question"
-          >
-            <Pencil size={17} />
-          </button>
-
-          <button
-            className="icon-button delete-button"
-            onClick={() => onDelete(question.id)}
-            title="Delete question"
-          >
-            <Trash2 size={17} />
-          </button>
-        </div>
-      </div>
     </div>
   );
 }
